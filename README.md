@@ -4,6 +4,22 @@
   <p><strong>Build with the Z2IP Customer API</strong></p>
   <p>Official C# client for dynamic residential proxy IP lists and blocked domains.</p>
   <p><a href="https://z2ip.com/">Website</a> · <a href="https://z2ip.com/console/developers?lang=en">Developer documentation</a> · <a href="https://github.com/z2ip">GitHub</a></p>
+<p align="center">
+  <a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/badges/en-active-dark.svg"><img src="readme/badges/en-active-light.svg" alt="English" height="30"></picture></a>
+  <a href="readme/README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/badges/zh-CN-inactive-dark.svg"><img src="readme/badges/zh-CN-inactive-light.svg" alt="简体中文" height="30"></picture></a>
+  <a href="readme/README.zh-TW.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/badges/zh-TW-inactive-dark.svg"><img src="readme/badges/zh-TW-inactive-light.svg" alt="繁體中文" height="30"></picture></a>
+  <a href="readme/README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/badges/es-inactive-dark.svg"><img src="readme/badges/es-inactive-light.svg" alt="Español" height="30"></picture></a>
+  <a href="readme/README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/badges/de-inactive-dark.svg"><img src="readme/badges/de-inactive-light.svg" alt="Deutsch" height="30"></picture></a>
+  <a href="readme/README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/badges/ja-inactive-dark.svg"><img src="readme/badges/ja-inactive-light.svg" alt="日本語" height="30"></picture></a>
+  <a href="readme/README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/badges/ko-inactive-dark.svg"><img src="readme/badges/ko-inactive-light.svg" alt="한국어" height="30"></picture></a>
+  <br>
+  <a href="readme/README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/badges/fr-inactive-dark.svg"><img src="readme/badges/fr-inactive-light.svg" alt="Français" height="30"></picture></a>
+  <a href="readme/README.ru.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/badges/ru-inactive-dark.svg"><img src="readme/badges/ru-inactive-light.svg" alt="Русский" height="30"></picture></a>
+  <a href="readme/README.tr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/badges/tr-inactive-dark.svg"><img src="readme/badges/tr-inactive-light.svg" alt="Türkçe" height="30"></picture></a>
+  <a href="readme/README.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/badges/pt-BR-inactive-dark.svg"><img src="readme/badges/pt-BR-inactive-light.svg" alt="Português (Brasil)" height="30"></picture></a>
+  <a href="readme/README.uk.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/badges/uk-inactive-dark.svg"><img src="readme/badges/uk-inactive-light.svg" alt="Українська" height="30"></picture></a>
+  <a href="readme/README.ar.md"><picture><source media="(prefers-color-scheme: dark)" srcset="readme/badges/ar-inactive-dark.svg"><img src="readme/badges/ar-inactive-light.svg" alt="العربية" height="30"></picture></a>
+</p>
 </div>
 
 ## About Z2IP
