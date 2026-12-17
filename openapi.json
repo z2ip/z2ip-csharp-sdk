@@ -1,0 +1,1149 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "z2ip Customer API",
+    "version": "1.0.0",
+    "description": "动态住宅代理 IP 白名单、IP 黑名单和屏蔽域名管理。通过 X-API-Key 使用当前账户权限。 / Manage dynamic residential proxy IP allowlists, blocklists and blocked domains using your account API key."
+  },
+  "servers": [
+    {
+      "url": "https://z2ip.com/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "IP rules"
+    },
+    {
+      "name": "Domain rules"
+    }
+  ],
+  "paths": {
+    "/resources/dynamic/ip-lists": {
+      "get": {
+        "operationId": "listIpRules",
+        "summary": "查询 IP 白名单和黑名单 / List IP allowlist and blocklist",
+        "tags": [
+          "IP rules"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功 / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IpLists"
+                },
+                "examples": {
+                  "success": {
+                    "value": {
+                      "whitelist": [
+                        "203.0.113.10"
+                      ],
+                      "blacklist": [],
+                      "currentIp": "198.51.100.20",
+                      "remarks": {
+                        "whitelist": {
+                          "203.0.113.10": "Office"
+                        },
+                        "blacklist": {}
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误、动态代理账户尚未就绪，或备注目标不存在。 / Invalid input, dynamic proxy account not ready, or note target not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥缺失、错误、已失效，或账户不可用。 / Missing, invalid or revoked API key, or unavailable account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务端处理失败；变更结果可能未完整返回，请先查询当前状态。 / Internal error; a change may have occurred. Query current state before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "代理服务无法完成请求。 / The proxy service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "网站维护中或服务暂不可用。 / Site maintenance or service temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resources/dynamic/ip-lists/add": {
+      "post": {
+        "operationId": "addIpRules",
+        "summary": "添加白名单或黑名单 IP / Add allowlist or blocklist IPs",
+        "tags": [
+          "IP rules"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IpListRequest"
+              },
+              "examples": {
+                "whitelist": {
+                  "value": {
+                    "list": "whitelist",
+                    "ips": [
+                      "203.0.113.10"
+                    ],
+                    "remark": "Office"
+                  }
+                },
+                "blacklist": {
+                  "value": {
+                    "list": "blacklist",
+                    "ips": [
+                      "198.51.100.10"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "请求已处理，必须检查 succeeded 和 failed；允许部分成功甚至全部失败。 / Processed; inspect both arrays even on HTTP 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IpListResult"
+                },
+                "examples": {
+                  "success": {
+                    "value": {
+                      "succeeded": [
+                        "203.0.113.10"
+                      ],
+                      "failed": []
+                    }
+                  },
+                  "partial": {
+                    "value": {
+                      "succeeded": [
+                        "203.0.113.10"
+                      ],
+                      "failed": [
+                        "198.51.100.10"
+                      ]
+                    }
+                  },
+                  "allFailed": {
+                    "value": {
+                      "succeeded": [],
+                      "failed": [
+                        "203.0.113.10"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误、动态代理账户尚未就绪，或备注目标不存在。 / Invalid input, dynamic proxy account not ready, or note target not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥缺失、错误、已失效，或账户不可用。 / Missing, invalid or revoked API key, or unavailable account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务端处理失败；变更结果可能未完整返回，请先查询当前状态。 / Internal error; a change may have occurred. Query current state before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "代理服务无法完成请求。 / The proxy service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "网站维护中或服务暂不可用。 / Site maintenance or service temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resources/dynamic/ip-lists/delete": {
+      "post": {
+        "operationId": "deleteIpRules",
+        "summary": "删除白名单或黑名单 IP / Delete allowlist or blocklist IPs",
+        "tags": [
+          "IP rules"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IpListRequest"
+              },
+              "examples": {
+                "whitelist": {
+                  "value": {
+                    "list": "whitelist",
+                    "ips": [
+                      "203.0.113.10"
+                    ]
+                  }
+                },
+                "blacklist": {
+                  "value": {
+                    "list": "blacklist",
+                    "ips": [
+                      "198.51.100.10"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "请求已处理，必须检查 succeeded 和 failed；允许部分成功甚至全部失败。 / Processed; inspect both arrays even on HTTP 201.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IpListResult"
+                },
+                "examples": {
+                  "success": {
+                    "value": {
+                      "succeeded": [
+                        "203.0.113.10"
+                      ],
+                      "failed": []
+                    }
+                  },
+                  "partial": {
+                    "value": {
+                      "succeeded": [
+                        "203.0.113.10"
+                      ],
+                      "failed": [
+                        "198.51.100.10"
+                      ]
+                    }
+                  },
+                  "allFailed": {
+                    "value": {
+                      "succeeded": [],
+                      "failed": [
+                        "203.0.113.10"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误、动态代理账户尚未就绪，或备注目标不存在。 / Invalid input, dynamic proxy account not ready, or note target not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥缺失、错误、已失效，或账户不可用。 / Missing, invalid or revoked API key, or unavailable account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务端处理失败；变更结果可能未完整返回，请先查询当前状态。 / Internal error; a change may have occurred. Query current state before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "代理服务无法完成请求。 / The proxy service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "网站维护中或服务暂不可用。 / Site maintenance or service temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resources/dynamic/blocked-domains": {
+      "get": {
+        "operationId": "listBlockedDomains",
+        "summary": "查询屏蔽域名 / List blocked domains",
+        "tags": [
+          "Domain rules"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功 / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainList"
+                },
+                "examples": {
+                  "success": {
+                    "value": {
+                      "items": [
+                        {
+                          "domain": "example.com",
+                          "remark": "Blocked destination"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误、动态代理账户尚未就绪，或备注目标不存在。 / Invalid input, dynamic proxy account not ready, or note target not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥缺失、错误、已失效，或账户不可用。 / Missing, invalid or revoked API key, or unavailable account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务端处理失败；变更结果可能未完整返回，请先查询当前状态。 / Internal error; a change may have occurred. Query current state before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "代理服务无法完成请求。 / The proxy service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "网站维护中或服务暂不可用。 / Site maintenance or service temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resources/dynamic/blocked-domains/add": {
+      "post": {
+        "operationId": "addBlockedDomain",
+        "summary": "添加屏蔽域名 / Add a blocked domain",
+        "tags": [
+          "Domain rules"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DomainRequest"
+              },
+              "examples": {
+                "domain": {
+                  "value": {
+                    "domain": "example.com",
+                    "remark": "Blocked destination"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "成功 / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainResult"
+                },
+                "examples": {
+                  "success": {
+                    "value": {
+                      "domain": "example.com",
+                      "operation": "blocked"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误、动态代理账户尚未就绪，或备注目标不存在。 / Invalid input, dynamic proxy account not ready, or note target not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥缺失、错误、已失效，或账户不可用。 / Missing, invalid or revoked API key, or unavailable account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务端处理失败；变更结果可能未完整返回，请先查询当前状态。 / Internal error; a change may have occurred. Query current state before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "代理服务无法完成请求。 / The proxy service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "网站维护中或服务暂不可用。 / Site maintenance or service temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resources/dynamic/blocked-domains/delete": {
+      "post": {
+        "operationId": "deleteBlockedDomain",
+        "summary": "删除屏蔽域名 / Delete a blocked domain",
+        "tags": [
+          "Domain rules"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DomainRequest"
+              },
+              "examples": {
+                "domain": {
+                  "value": {
+                    "domain": "example.com"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "成功 / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainResult"
+                },
+                "examples": {
+                  "success": {
+                    "value": {
+                      "domain": "example.com",
+                      "operation": "removed"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误、动态代理账户尚未就绪，或备注目标不存在。 / Invalid input, dynamic proxy account not ready, or note target not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥缺失、错误、已失效，或账户不可用。 / Missing, invalid or revoked API key, or unavailable account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务端处理失败；变更结果可能未完整返回，请先查询当前状态。 / Internal error; a change may have occurred. Query current state before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "代理服务无法完成请求。 / The proxy service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "网站维护中或服务暂不可用。 / Site maintenance or service temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resources/dynamic/ip-lists/remark": {
+      "patch": {
+        "operationId": "updateIpRemark",
+        "summary": "修改 IP 备注 / Update an IP note",
+        "tags": [
+          "IP rules"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IpRemarkRequest"
+              },
+              "examples": {
+                "remark": {
+                  "value": {
+                    "list": "whitelist",
+                    "ip": "203.0.113.10",
+                    "remark": "Office router"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功 / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IpRemarkResult"
+                },
+                "examples": {
+                  "success": {
+                    "value": {
+                      "ip": "203.0.113.10",
+                      "remark": "Office router"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误、动态代理账户尚未就绪，或备注目标不存在。 / Invalid input, dynamic proxy account not ready, or note target not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥缺失、错误、已失效，或账户不可用。 / Missing, invalid or revoked API key, or unavailable account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务端处理失败；变更结果可能未完整返回，请先查询当前状态。 / Internal error; a change may have occurred. Query current state before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "代理服务无法完成请求。 / The proxy service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "网站维护中或服务暂不可用。 / Site maintenance or service temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resources/dynamic/blocked-domains/remark": {
+      "patch": {
+        "operationId": "updateDomainRemark",
+        "summary": "修改域名备注 / Update a domain note",
+        "tags": [
+          "Domain rules"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DomainRemarkRequest"
+              },
+              "examples": {
+                "remark": {
+                  "value": {
+                    "domain": "example.com",
+                    "remark": "Blocked destination"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功 / Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DomainRemarkResult"
+                },
+                "examples": {
+                  "success": {
+                    "value": {
+                      "domain": "example.com",
+                      "remark": "Blocked destination"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误、动态代理账户尚未就绪，或备注目标不存在。 / Invalid input, dynamic proxy account not ready, or note target not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "密钥缺失、错误、已失效，或账户不可用。 / Missing, invalid or revoked API key, or unavailable account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务端处理失败；变更结果可能未完整返回，请先查询当前状态。 / Internal error; a change may have occurred. Query current state before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "代理服务无法完成请求。 / The proxy service could not complete the request.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "网站维护中或服务暂不可用。 / Site maintenance or service temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "从账户管理页面获取密钥。 / Obtain your key on the account page."
+      }
+    },
+    "schemas": {
+      "IpListRequest": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "string",
+            "enum": [
+              "whitelist",
+              "blacklist"
+            ],
+            "description": "whitelist：白名单；blacklist：黑名单。 / Allowlist or blocklist."
+          },
+          "ips": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "有效的单个 IPv4 或 IPv6 地址，不接受 CIDR。 / A single valid IPv4 or IPv6 address, not CIDR."
+            },
+            "minItems": 1,
+            "maxItems": 100,
+            "uniqueItems": true
+          },
+          "remark": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "可为空，保存时去除首尾空格。添加时应用到本批所有成功项；删除时忽略。 / May be empty; trimmed on save. Applies to all successful additions; ignored on deletion."
+          }
+        },
+        "required": [
+          "list",
+          "ips"
+        ],
+        "additionalProperties": false
+      },
+      "IpRemarkRequest": {
+        "type": "object",
+        "properties": {
+          "list": {
+            "type": "string",
+            "enum": [
+              "whitelist",
+              "blacklist"
+            ],
+            "description": "whitelist：白名单；blacklist：黑名单。 / Allowlist or blocklist."
+          },
+          "ip": {
+            "type": "string",
+            "description": "有效的单个 IPv4 或 IPv6 地址，不接受 CIDR。 / A single valid IPv4 or IPv6 address, not CIDR."
+          },
+          "remark": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "可为空，保存时去除首尾空格。添加时应用到本批所有成功项；删除时忽略。 / May be empty; trimmed on save. Applies to all successful additions; ignored on deletion."
+          }
+        },
+        "required": [
+          "list",
+          "ip",
+          "remark"
+        ],
+        "additionalProperties": false
+      },
+      "DomainRequest": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "format": "hostname",
+            "maxLength": 253,
+            "description": "完整域名，例如 example.com；不含协议、端口、路径或通配符。保存时转小写。 / Fully qualified domain without scheme, port, path or wildcard; normalized to lowercase."
+          },
+          "remark": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "可为空，保存时去除首尾空格。添加时应用到本批所有成功项；删除时忽略。 / May be empty; trimmed on save. Applies to all successful additions; ignored on deletion."
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "additionalProperties": false
+      },
+      "DomainRemarkRequest": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "format": "hostname",
+            "maxLength": 253,
+            "description": "完整域名，例如 example.com；不含协议、端口、路径或通配符。保存时转小写。 / Fully qualified domain without scheme, port, path or wildcard; normalized to lowercase."
+          },
+          "remark": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "可为空，保存时去除首尾空格。添加时应用到本批所有成功项；删除时忽略。 / May be empty; trimmed on save. Applies to all successful additions; ignored on deletion."
+          }
+        },
+        "required": [
+          "domain",
+          "remark"
+        ],
+        "additionalProperties": false
+      },
+      "IpListResult": {
+        "type": "object",
+        "properties": {
+          "succeeded": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "有效的单个 IPv4 或 IPv6 地址，不接受 CIDR。 / A single valid IPv4 or IPv6 address, not CIDR."
+            }
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "有效的单个 IPv4 或 IPv6 地址，不接受 CIDR。 / A single valid IPv4 or IPv6 address, not CIDR."
+            }
+          }
+        },
+        "required": [
+          "succeeded",
+          "failed"
+        ],
+        "additionalProperties": false
+      },
+      "IpLists": {
+        "type": "object",
+        "properties": {
+          "whitelist": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "有效的单个 IPv4 或 IPv6 地址，不接受 CIDR。 / A single valid IPv4 or IPv6 address, not CIDR."
+            }
+          },
+          "blacklist": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "有效的单个 IPv4 或 IPv6 地址，不接受 CIDR。 / A single valid IPv4 or IPv6 address, not CIDR."
+            }
+          },
+          "currentIp": {
+            "type": "string"
+          },
+          "remarks": {
+            "type": "object",
+            "properties": {
+              "whitelist": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "blacklist": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "whitelist",
+              "blacklist"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "whitelist",
+          "blacklist",
+          "currentIp",
+          "remarks"
+        ],
+        "additionalProperties": false
+      },
+      "DomainResult": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "format": "hostname",
+            "maxLength": 253,
+            "description": "完整域名，例如 example.com；不含协议、端口、路径或通配符。保存时转小写。 / Fully qualified domain without scheme, port, path or wildcard; normalized to lowercase."
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "blocked",
+              "removed"
+            ]
+          }
+        },
+        "required": [
+          "domain",
+          "operation"
+        ],
+        "additionalProperties": false
+      },
+      "DomainRemarkResult": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "format": "hostname",
+            "maxLength": 253,
+            "description": "完整域名，例如 example.com；不含协议、端口、路径或通配符。保存时转小写。 / Fully qualified domain without scheme, port, path or wildcard; normalized to lowercase."
+          },
+          "remark": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "remark"
+        ],
+        "additionalProperties": false
+      },
+      "IpRemarkResult": {
+        "type": "object",
+        "properties": {
+          "ip": {
+            "type": "string",
+            "description": "有效的单个 IPv4 或 IPv6 地址，不接受 CIDR。 / A single valid IPv4 or IPv6 address, not CIDR."
+          },
+          "remark": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ip",
+          "remark"
+        ],
+        "additionalProperties": false
+      },
+      "DomainList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "string",
+                  "format": "hostname",
+                  "maxLength": 253,
+                  "description": "完整域名，例如 example.com；不含协议、端口、路径或通配符。保存时转小写。 / Fully qualified domain without scheme, port, path or wildcard; normalized to lowercase."
+                },
+                "remark": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "domain",
+                "remark"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "statusCode",
+          "message"
+        ],
+        "properties": {
+          "statusCode": {
+            "type": "integer"
+          },
+          "message": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
