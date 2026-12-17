@@ -1,6 +1,23 @@
-# z2ip-csharp-sdk
+<div align="center">
 
-Csharp client for the Z2IP customer API. Manage dynamic residential proxy IP lists and blocked domains.
+  <h1>Z2IP C# SDK</h1>
+  <p><strong>Build with the Z2IP Customer API</strong></p>
+  <p>Official C# client for dynamic residential proxy IP lists and blocked domains.</p>
+  <p><a href="https://z2ip.com/">Website</a> · <a href="https://z2ip.com/console/developers?lang=en">Developer documentation</a> · <a href="https://github.com/z2ip">GitHub</a></p>
+</div>
+
+## About Z2IP
+
+[Z2IP](https://z2ip.com/) provides dynamic and static residential proxies and travel eSIM data plans. Choose rotating sessions for market research and localization testing, or fixed residential IPs for long-running tasks. This SDK covers the documented dynamic proxy rule management API.
+
+Explore [Dynamic Residential](https://z2ip.com/zh/products/dynamic-residential/) · [Static Residential](https://z2ip.com/zh/products/static-residential/) · [Travel eSIM](https://z2ip.com/zh/products/esim/).
+
+## SDK features
+
+- Read and update IP allowlists and blocklists.
+- Manage blocked domains and rule remarks.
+- Authenticate with your customer API key.
+- Use the included [OpenAPI specification](./openapi.json) for integration reference.
 
 ## Setup
 
@@ -34,3 +51,11 @@ Write methods accept a JSON-shaped object with the fields defined in [openapi.js
 IP batch responses contain both `succeeded` and `failed` arrays, even on HTTP 201. Inspect both. After a timeout or server error, query the current state before retrying a write. Writes are not automatically retried.
 
 The default API base URL is `https://z2ip.com/api/v1`. Requests authenticate with the `X-API-Key` header. This SDK covers the eight documented dynamic rule endpoints.
+
+## More SDKs
+
+[Python](https://github.com/z2ip/z2ip-python-sdk) · [JavaScript](https://github.com/z2ip/z2ip-javascript-sdk) · [TypeScript](https://github.com/z2ip/z2ip-typescript-sdk) · [Go](https://github.com/z2ip/z2ip-go-sdk) · [Java](https://github.com/z2ip/z2ip-java-sdk) · [PHP](https://github.com/z2ip/z2ip-php-sdk) · [C#](https://github.com/z2ip/z2ip-csharp-sdk) · [Ruby](https://github.com/z2ip/z2ip-ruby-sdk)
+
+## Support
+
+Visit the [developer documentation](https://z2ip.com/console/developers?lang=en) for authentication and response details, or [contact Z2IP](https://z2ip.com/zh/help-center/pre-sales/).
